@@ -45,9 +45,9 @@ Esta Wiki contiene toda la documentación del proyecto organizada por fases del 
 
 | Integrante | Rol principal |
 |---|---|
-| [Nombre 1] | Scrum Master / Backend Lead |
-| [Nombre 2] | Frontend Lead / UI-UX |
-| [Nombre 3] | Algoritmo CSP / QA Lead |
+| Villaverde Pacheco Fabiola Karina | Scrum Master / Backend Lead |
+| Chavez Apaza Marcos Alberto | Frontend Lead / UI-UX |
+| Baldeon Martinez David | Algoritmo CSP / QA Lead |
 
 ---
 
