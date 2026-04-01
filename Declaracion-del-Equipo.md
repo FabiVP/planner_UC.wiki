@@ -83,9 +83,9 @@ Cada integrante, al firmar este documento, se compromete a:
 
 | Integrante | Rol | Firma | Fecha |
 |---|---|---|---|
-| Villaverde Pacheco Fabiola Karina | Scrum Master / Backend Lead | | |
-| Chavez Apaza Marcos Alberto | Frontend Lead / UI-UX | | |
-| Baldeon Martinez David | Algoritmo CSP / QA Lead | | |
+| Villaverde Pacheco Fabiola Karina | Scrum Master / Backend Lead | | 31-03-2026 |
+| Chavez Apaza Marcos Alberto | Frontend Lead / UI-UX | |31-03-2026 |
+| Baldeon Martinez David | Algoritmo CSP / QA Lead | | 31-03-2026|
 
 ---
 
