@@ -124,7 +124,7 @@ PROBLEMA CENTRAL
 
 **UniScheduler** aborda este problema mediante:
 
-1. Un **modelo de datos estructurado** (MongoDB) que representa fielmente las entidades del dominio: estudiantes, docentes, cursos, aulas y sus restricciones.
+1. Un **modelo de datos estructurado** que representa fielmente las entidades del dominio: estudiantes, docentes, cursos, aulas y sus restricciones.
 2. Un **algoritmo CSP con backtracking + heurística MRV** que genera automáticamente horarios válidos respetando todas las restricciones duras definidas.
 3. Una **interfaz web** (React SPA) que permite al coordinador visualizar, revisar y gestionar los horarios generados, con alertas claras ante conflictos.
 4. Una **API REST** (Express + Node.js) que separa la lógica de negocio de la presentación y facilita la mantenibilidad y escalabilidad futura del sistema.
