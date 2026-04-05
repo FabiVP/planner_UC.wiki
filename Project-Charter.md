@@ -9,18 +9,18 @@
 | **Project Title** | UniScheduler — Sistema de Generación Óptima de Horarios Académicos |
 | **Project Sponsor** | Universidad Continental — Taller de Proyectos 2 |
 | **Date Prepared** | Marzo 2026 |
-| **Project Manager** | [Nombre Integrante 1] — Scrum Master |
+| **Project Manager** | Villaverde Pacheco Fabiola Karina — Scrum Master |
 | **Project Customer** | Coordinadores académicos y estudiantes UC |
 
 ---
 
-## Project Purpose
+## Propósito del proyecto
 
 Automatizar la generación de horarios académicos válidos y sin conflictos en universidades con currículo flexible, aplicando un algoritmo de Satisfacción de Restricciones (CSP) sobre una arquitectura web moderna (PERN Stack), con el fin de reducir la carga administrativa de los coordinadores y garantizar una planificación eficiente y equitativa.
 
 ---
 
-## High-Level Project Description
+## Descripción general del proyecto
 
 UniScheduler es una aplicación web que resuelve la problemática de planificación de horarios en entornos de currículo flexible. El sistema permite registrar estudiantes, docentes, cursos y aulas; valida la matrícula respetando restricciones de créditos (12–25) y prerrequisitos; y genera automáticamente horarios válidos aplicando un algoritmo CSP con backtracking y heurística MRV (Minimum Remaining Values). Los horarios generados se visualizan en un grid semanal interactivo con detección de conflictos en tiempo real.
 
@@ -28,7 +28,7 @@ El proyecto se desarrolla con el stack **PERN** (PostgreSQL + Express.js + React
 
 ---
 
-## Project Boundaries
+## Límites del proyecto
 
 ### Incluido en el PMV
 
@@ -52,7 +52,7 @@ El proyecto se desarrolla con el stack **PERN** (PostgreSQL + Express.js + React
 
 ---
 
-## Key Deliverables
+## Entregables clave
 
 1. Documentación de inicio del proyecto (Sprint 0)
 2. Módulo de gestión de entidades base funcional (CRUD) — `v0.1.0` a `v0.3.0`
@@ -108,7 +108,7 @@ El proyecto se desarrolla con el stack **PERN** (PostgreSQL + Express.js + React
 
 ## Resumen de hitos y criterios de éxito
 
-| Milestone | Success Criteria |
+| Hito | Criterios de éxito |
 |---|---|
 | Sprint 0 — Documentación de inicio | 7 documentos en `docs/inicio/` y Wiki de GitHub operativa |
 | Sprint 1–2 — CRUD entidades base (`v0.3.0`) | CRUD funcional para las 4 entidades con autenticación por roles |
@@ -120,7 +120,7 @@ El proyecto se desarrolla con el stack **PERN** (PostgreSQL + Express.js + React
 
 ## Alcance / Tiempo / Costo
 
-| Dimensión | Constraint | Success Criteria |
+| Dimensión | Restricción | Criterios de éxito |
 |---|---|---|
 | **Alcance** | PMV con 4 funcionalidades principales: registro, validación, generación CSP y visualización | Sistema genera horarios válidos sin conflictos para al menos 30 cursos |
 | **Time** | 16 semanas, 7 sprints. Fecha límite: semana 16 | Todos los entregables completados en fecha. Tag `v1.0.0` al cierre |
@@ -129,9 +129,9 @@ El proyecto se desarrolla con el stack **PERN** (PostgreSQL + Express.js + React
 
 ---
 
-## Project Objectives
+## Objetivos del proyecto
 
-| Objetivo | Due Date |
+| Objetivo | Fecha de vencimiento |
 |---|---|
 | Completar la documentación de inicio del proyecto (Sprint 0) | Semana 2 |
 | Implementar CRUD completo de entidades base con autenticación por roles | Semana 5 |
@@ -155,7 +155,7 @@ El proyecto opera íntegramente con herramientas gratuitas: GitHub (repositorio 
 
 | Stakeholder | Role |
 |---|---|
-| Docente del curso — Taller de Proyectos 2 | Product Owner / Evaluador |
+| Gamarra Moreno Daniel Job — Taller de Proyectos 2 | Product Owner / Evaluador |
 | Coordinador académico universitario | Usuario principal del sistema |
 | Estudiante universitario | Usuario final — consulta su horario |
 | Docente universitario | Usuario final — consulta su disponibilidad |
