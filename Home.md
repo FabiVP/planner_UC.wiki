@@ -34,7 +34,7 @@ Esta Wiki contiene toda la documentación del proyecto organizada por fases del 
 |---|---|
 | Frontend | React.js (SPA) |
 | Backend | Node.js + Express.js (API REST) |
-| Base de datos | PostgreSQL |
+| Base de datos | MongoSQL |
 | Control de versiones | Git — Trunk-Based Development |
 | Repositorio | GitHub |
 | Metodología | Scrum adaptado (equipos pequeños) |

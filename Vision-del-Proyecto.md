@@ -1,83 +1,91 @@
 # Declaración de la Visión del Proyecto
-
-**Proyecto:** UniScheduler — Sistema de Generación Óptima de Horarios Académicos  
+**Proyecto:** Sistema de Generación Óptima de Horarios Académicos en Entornos de Currículo Flexible  
 **Curso:** Taller de Proyectos 2 – Ingeniería de Sistemas e Informática  
-**Universidad:** Universidad Continental  
-**Fecha:** Marzo 2026  
-**Versión:** 1.0
+**Institución:** Universidad Continental  
+**Versión:** 1.0.0  
+**Fecha:** Abril 2026
 
 ---
 
-## 1. Enunciado de la visión
+## 1. Enunciado de la Visión
 
-> *Para los **coordinadores académicos** y **estudiantes** de universidades con currículo flexible, que enfrentan dificultades en la planificación y gestión de horarios académicos, **UniScheduler** es una aplicación web que **genera automáticamente horarios válidos y optimizados**, considerando restricciones de créditos, prerrequisitos, disponibilidad de docentes y capacidad de aulas. A diferencia de los procesos manuales o sistemas genéricos, nuestra solución aplica un enfoque de **Problema de Satisfacción de Restricciones (CSP)** adaptado al contexto universitario peruano, garantizando resultados sin conflictos y con visualización clara para todos los actores involucrados.*
-
----
-
-## 2. Problema central
-
-Las universidades con currículo flexible enfrentan una planificación de horarios altamente compleja debido a la variabilidad en la matrícula estudiantil, la interdependencia de restricciones académicas y la limitación de recursos físicos (aulas, horarios). Este proceso, cuando se realiza de forma manual o con herramientas no especializadas, genera:
-
-- Conflictos de horarios entre docentes, estudiantes y aulas.
-- Incumplimiento de restricciones de prerrequisitos y límites de créditos.
-- Ineficiencia operativa y carga administrativa elevada para los coordinadores.
-- Insatisfacción estudiantil por disponibilidad limitada o desorganizada de cursos.
+> **"Desarrollar una aplicación web inteligente, basada en el stack MERN, que automatice la generación de horarios académicos válidos y óptimos en universidades con currículo flexible, reduciendo el tiempo de planificación y eliminando conflictos de asignación, para beneficio de estudiantes, docentes y coordinadores académicos."**
 
 ---
 
-## 3. Propuesta de valor
+## 2. Declaración FOR (Plantilla de Visión)
 
-UniScheduler aporta valor al:
-
-1. **Automatizar** la generación de horarios respetando todas las restricciones definidas.
-2. **Validar** matrícula en tiempo real (créditos entre 12 y 25, prerrequisitos cumplidos).
-3. **Visualizar** los horarios generados de forma clara mediante un grid semanal interactivo.
-4. **Detectar y alertar** sobre conflictos antes de que impacten a los usuarios.
-5. **Reducir** el tiempo y esfuerzo del proceso de planificación académica.
-
----
-
-## 4. Alcance del PMV (v1.0.0)
-
-El Producto Mínimo Viable contempla:
-
-- Registro y gestión de entidades base: estudiantes, docentes, cursos y aulas.
-- Validación de reglas de matrícula (créditos 12–25, prerrequisitos).
-- Algoritmo CSP básico de generación automática de horarios sin conflictos.
-- Visualización de horarios generados en vista semanal.
-- Panel de administración para coordinadores académicos.
-- Autenticación con roles diferenciados (administrador, coordinador, docente, estudiante).
-
-**Fuera del alcance del PMV:**
-- Integración con sistemas externos (SGA, Intranet universitaria).
-- Optimización multiobjetivo avanzada (más allá de satisfacción de restricciones básicas).
-- Módulo de reportes estadísticos avanzados.
-- Aplicación móvil nativa.
-
----
-
-## 5. Criterios de éxito medibles
-
-| Criterio | Métrica |
+| Campo | Descripción |
 |---|---|
-| El sistema genera horarios sin conflictos | 0 solapamientos en los horarios generados |
-| Validación de matrícula funcional | 100% de reglas de créditos y prerrequisitos verificadas |
-| Tiempo de generación aceptable | Generación de horario completo en menos de 10 segundos |
-| Usabilidad básica | El coordinador puede generar un horario sin asistencia técnica |
-| Cobertura de pruebas | ≥ 70% de cobertura en módulos críticos |
+| **PARA** | Coordinadores académicos, estudiantes y docentes de universidades con currículo flexible |
+| **QUIENES** | Enfrentan dificultades significativas en la planificación manual de horarios debido a la alta variabilidad de la matrícula, restricciones académicas y limitaciones de recursos |
+| **EL** | Sistema de Generación Óptima de Horarios Académicos (SGOHA) |
+| **ES** | Una aplicación web moderna (SPA + API REST) con motor de generación automática de horarios basado en algoritmos de satisfacción de restricciones (CSP) |
+| **QUE** | Genera horarios académicos válidos, libres de conflictos y optimizados según restricciones reales (créditos, prerrequisitos, disponibilidad de docentes, aulas e infraestructura) |
+| **A DIFERENCIA DE** | La planificación manual en hojas de cálculo o sistemas rígidos que no consideran la flexibilidad curricular ni la optimización simultánea de múltiples restricciones |
+| **NUESTRO PRODUCTO** | Ofrece una solución automatizada, accesible desde el navegador, con visualización intuitiva de horarios, validación en tiempo real y generación optimizada en segundos |
 
 ---
 
-## 6. Stakeholders principales
+## 3. Propuesta de Valor
 
-| Actor | Rol en el sistema | Interés principal |
-|---|---|---|
-| Estudiante | Usuario final | Visualizar su horario válido y sin conflictos |
-| Docente | Usuario final | Consultar su disponibilidad asignada |
-| Coordinador académico | Usuario principal | Generar y gestionar horarios del período |
-| Administrador del sistema | Gestor técnico | Mantener y configurar el sistema |
+El sistema aporta valor medible en tres dimensiones:
+
+### 3.1. Valor para los Coordinadores Académicos
+- Reducción del tiempo de elaboración de horarios de días a minutos.
+- Eliminación de conflictos de asignación (solapamiento de aulas, docentes o estudiantes).
+- Trazabilidad y registro de decisiones de planificación.
+
+### 3.2. Valor para los Estudiantes
+- Horarios coherentes con sus prerrequisitos aprobados y límite de créditos (20–22).
+- Acceso a visualización clara de su horario generado.
+- Equidad en la asignación de franjas horarias.
+
+### 3.3. Valor para los Docentes
+- Asignación de cursos respetando su disponibilidad horaria declarada.
+- Reducción de conflictos con otras asignaciones.
 
 ---
 
-*Documento elaborado en el marco del Sprint 0 – Inicio del Proyecto.*  
-*Sujeto a revisión al cierre del Sprint 0.*
+## 4. Alcance del Producto Mínimo Viable (PMV v1.0.0)
+
+### Incluido en el PMV:
+- Registro y gestión de estudiantes, docentes, cursos y aulas.
+- Validación de matrícula (créditos y prerrequisitos).
+- Motor de generación automática de horarios (algoritmo CSP).
+- Visualización de horarios generados en formato de grilla semanal.
+- Autenticación básica de usuarios por rol.
+
+### Excluido del PMV (futuras versiones):
+- Integración con sistemas ERP universitarios existentes.
+- Notificaciones por correo electrónico.
+- Módulo de reportes avanzados y estadísticas.
+- App móvil nativa.
+- Optimización multiobjetivo con IA/ML.
+
+---
+
+## 5. Criterios de Éxito Medibles
+
+| Criterio | Métrica de Éxito |
+|---|---|
+| Generación de horarios | El sistema genera un horario válido en menos de 30 segundos para un escenario de 50 cursos |
+| Ausencia de conflictos | 0 solapamientos de docente, aula o estudiante en el horario generado |
+| Cobertura de restricciones | El sistema valida correctamente las 6 restricciones definidas en la consigna |
+| Usabilidad | El coordinador puede generar un horario completo sin asistencia técnica |
+| Calidad del código | Cobertura de pruebas ≥ 70% (unitarias e integración) |
+
+---
+
+## 6. Alineación con los Objetivos del Curso
+
+Esta visión está directamente alineada con el propósito de aprendizaje del curso:
+
+- **Análisis y estructuración** de un problema complejo de ingeniería de software. ✓
+- **Uso de Scrum, GitHub y técnicas de levantamiento de requerimientos.** ✓
+- **Aplicación de principios de análisis de sistemas y gestión de proyectos.** ✓
+- **Desarrollo de una aplicación web moderna con base sólida y justificable.** ✓
+
+---
+
+*Documento elaborado por el equipo del PFA — Sprint 0 | Universidad Continental | Abril 2026*

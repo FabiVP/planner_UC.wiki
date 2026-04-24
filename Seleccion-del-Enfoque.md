@@ -1,128 +1,164 @@
 # Documento de Selección del Enfoque del Proyecto
-
-**Proyecto:** UniScheduler — Sistema de Generación Óptima de Horarios Académicos  
+**Proyecto:** Sistema de Generación Óptima de Horarios Académicos en Entornos de Currículo Flexible  
 **Curso:** Taller de Proyectos 2 – Ingeniería de Sistemas e Informática  
-**Universidad:** Universidad Continental  
-**Fecha:** Marzo 2026  
-**Versión:** 1.0
+**Institución:** Universidad Continental  
+**Versión:** 1.0.0  
+**Fecha:** Abril 2026
 
 ---
 
-## 1. Objetivo del documento
+## 1. Introducción
 
-Este documento justifica las decisiones técnicas y metodológicas adoptadas por el equipo para el desarrollo del PMV de UniScheduler, comparando alternativas y argumentando cada elección en función del contexto, las restricciones del proyecto y los objetivos del curso.
+Este documento presenta la justificación técnica del enfoque metodológico y tecnológico seleccionado por el equipo para el desarrollo del Proyecto de Fin de Asignatura (PFA). Las decisiones tomadas están fundamentadas en el análisis del problema, las restricciones reales identificadas y los lineamientos establecidos por la consigna del curso.
 
 ---
 
-## 2. Selección del stack tecnológico
+## 2. Análisis del Contexto del Problema
 
-### 2.1 Alternativas evaluadas
+El sistema a desarrollar aborda un **problema complejo de ingeniería de software**: la generación automática de horarios académicos en universidades con currículo flexible. Este problema presenta:
 
-| Criterio | PERN (PostgreSQL + Express + React + Node.js) | MERN (MongoDB + Express + React + Node.js) | Django + React (Python) |
+- Alta variabilidad en la matrícula estudiantil.
+- Múltiples restricciones interdependientes (prerrequisitos, créditos, aulas, disponibilidad).
+- Ausencia de una solución única o trivial.
+- Necesidad de optimización combinatoria (CSP).
+
+Dado este contexto, el enfoque debe ser **iterativo e incremental**, capaz de adaptarse a requerimientos cambiantes y permitir entregas funcionales tempranas.
+
+---
+## 2. Análisis del Contexto del Problema y Justificación de Complejidad
+
+El sistema a desarrollar aborda un **problema de complejidad computacional NP-difícil** (equivalente al problema de *Graph Coloring* o *Job-Shop Scheduling*). Esta característica lo diferencia fundamentalmente de un sistema CRUD o de una aplicación de gestión convencional por las siguientes razones:
+
+### 2.1. Explosión combinatoria del espacio de búsqueda
+Para una entrada modesta de `n=50` cursos, `m=20` docentes, `p=15` aulas y `t=30` franjas horarias (lunes a sábado × 5 turnos), el espacio de soluciones posibles es `(m × p × t)^n`, un número astronómico (>10^50). **La fuerza bruta es inviable**. Se requiere un algoritmo de Satisfacción de Restricciones (CSP) con heurísticas de poda.
+
+### 2.2. Múltiples restricciones interdependientes y en conflicto
+- **Restricciones duras (hard):** RD-01 a RD-06 (ver documento D). Cualquier violación invalida el horario.
+- **Restricciones blandas (soft):** Preferencias de docentes, horarios compactos para estudiantes.
+- **Conflicto:** Minimizar días de clase para estudiantes vs. Maximizar uso de aulas. No existe solución óptima única, sino **soluciones Pareto-óptimas**.
+
+### 2.3. Incertidumbre y variabilidad propias del currículo flexible
+A diferencia de sistemas rígidos (ej. colegios con horarios fijos por grado), aquí:
+- Cada estudiante tiene un subconjunto único de cursos aprobados (prerrequisitos).
+- La matrícula cambia completamente cada semestre.
+- El sistema no puede precalcular nada; debe **generar el horario desde cero** en cada ejecución.
+
+### 2.4. Necesidad de técnicas avanzadas de inteligencia artificial
+El motor CSP debe implementar al menos:
+- **Backtracking** con ordenamiento dinámico de variables.
+- **Heurística MRV** (Minimum Remaining Values) para elegir el curso más restringido primero.
+- **Forward checking** para propagar restricciones y podar dominios anticipadamente.
+- **Manejo de timeout** para devolver la mejor solución parcial si se agota el tiempo.
+
+**Conclusión:** Este problema NO es resoluble con consultas SQL simples o lógica secuencial. Requiere un motor de optimización combinatoria, justificando el uso de algoritmos CSP en el núcleo del sistema.
+
+
+## 3. Selección del Enfoque Metodológico
+
+### 3.1. Alternativas evaluadas
+
+| Criterio | Cascada (Waterfall) | RUP (Rational Unified Process) | **Scrum (Seleccionado)** |
 |---|---|---|---|
-| Lenguaje unificado | ✅ JavaScript en todo el stack | ✅ JavaScript en todo el stack | ❌ Python (backend) + JS (frontend) |
-| Curva de aprendizaje | ✅ Media — visto en clase | ✅ Media — visto en clase | ❌ Alta — dos lenguajes distintos |
-| Integridad referencial | ✅ Alta — foreign keys, constraints nativos | ❌ Debe validarse manualmente en el backend | ✅ Alta |
-| Adecuación al problema CSP | ✅ Relaciones bien definidas entre entidades; JOINs naturales para verificar restricciones | ⚠️ Documentos anidados dificultan consultas de restricciones cruzadas | ✅ Buena, pero fuera del ecosistema JS |
-| Consistencia de datos | ✅ Alta — ACID garantizado | ⚠️ Media — consistencia eventual por defecto | ✅ Alta |
-| Ecosistema y comunidad | ✅ Muy amplio | ✅ Muy amplio | ✅ Amplio |
-| Visto en clase | ✅ Sí | ✅ Sí | ✅ Parcialmente |
+| Adaptabilidad a cambios | Baja | Media | **Alta** |
+| Entregas incrementales | No | Parcial | **Sí** |
+| Adecuación a equipos pequeños | Baja | Baja | **Alta** |
+| Gestión de riesgos temprana | No | Sí | **Sí** |
+| Retroalimentación continua | No | Parcial | **Sí** |
+| Complejidad de implementación | Baja | Alta | **Media** |
 
-### 2.2 Decisión y justificación
+### 3.2. Enfoque seleccionado: **Scrum**
 
-**Stack seleccionado: PERN (PostgreSQL, Express.js, React, Node.js)**
+Scrum es el marco ágil elegido porque:
 
-El equipo eligió PostgreSQL sobre MongoDB tras evaluar las características del problema. La decisión se justifica técnicamente por:
+1. **Adaptabilidad:** Los requerimientos de un sistema de horarios son parcialmente definidos y sujetos a cambios durante el desarrollo.
+2. **Entregas incrementales:** Permite construir el sistema por funcionalidades verificables en cada Sprint.
+3. **Visibilidad:** Los sprints cortos permiten al equipo revisar el avance y al docente evaluar el progreso.
+4. **Gestión de riesgos:** Las retrospectivas y revisiones de Sprint permiten identificar y mitigar riesgos de forma temprana.
+5. **Alineación con la consigna:** La consigna del PFA está estructurada por Sprints (Sprint 0, Sprint 1, etc.), lo que exige explícitamente un enfoque Scrum.
 
-- **Naturaleza relacional del problema:** Las entidades del sistema (cursos, docentes, estudiantes, aulas, horarios) tienen relaciones bien definidas y estables: un curso *tiene* prerrequisitos, un docente *tiene* disponibilidades, un estudiante *tiene* historial académico. Este tipo de relaciones se modelan de forma directa y eficiente en un esquema relacional.
-- **Integridad referencial garantizada:** PostgreSQL aplica restricciones de integridad (foreign keys, constraints, unique) a nivel de base de datos. Por ejemplo, no es posible registrar un prerrequisito que apunte a un curso inexistente. En MongoDB esto requeriría validación manual en el backend, aumentando la probabilidad de errores.
-- **Consultas de restricciones CSP más naturales:** El algoritmo CSP necesita cruzar datos entre múltiples entidades simultáneamente (por ejemplo, verificar que un docente no tenga otro curso en el mismo bloque horario). Con PostgreSQL esto es un JOIN directo; con MongoDB requeriría múltiples consultas o `$lookup` encadenados, más complejos y menos eficientes.
-- **Consistencia ACID:** PostgreSQL garantiza transacciones ACID, crítico en el proceso de asignación de horarios donde múltiples operaciones deben ejecutarse de forma atómica (asignar curso + docente + aula + bloque en una sola transacción sin estados intermedios inconsistentes).
-- **Uniformidad del lenguaje:** Al igual que MERN, el stack PERN mantiene JavaScript en frontend y backend (Node.js + Express), manteniendo la ventaja de un solo lenguaje en el equipo.
-- **ORM Prisma:** Se utilizará Prisma como ORM, que genera tipos TypeScript automáticamente desde el esquema de base de datos, reduce errores en tiempo de desarrollo y tiene excelente integración con Node.js + PostgreSQL.
+**Estructura de Sprints propuesta:**
 
----
-
-## 3. Selección de la metodología de gestión
-
-### 3.1 Alternativas evaluadas
-
-| Criterio | Scrum | Kanban | Cascada (Waterfall) |
-|---|---|---|---|
-| Adaptabilidad a cambios | ✅ Alta — sprints cortos permiten ajustar | ✅ Alta — flujo continuo | ❌ Baja — cambios costosos |
-| Estructura para equipos pequeños | ✅ Adaptable — Scrum for Small Teams | ✅ Simple | ⚠️ Puede ser excesivo |
-| Visibilidad del progreso | ✅ Alta — Sprint reviews, tablero | ✅ Alta — WIP visible | ⚠️ Media |
-| Requerido por la consigna | ✅ Explícitamente indicado (Scrum) | ❌ No indicado | ❌ No indicado |
-| Adecuación a requerimientos ambiguos | ✅ Alta — se refinan por sprint | ✅ Alta | ❌ Baja |
-
-### 3.2 Decisión y justificación
-
-**Metodología seleccionada: Scrum adaptado a equipo de 3 personas**
-
-Scrum es la metodología indicada en la consigna. Técnicamente se justifica porque:
-
-- El problema tiene **requerimientos ambiguos y cambiantes** (típico de un CSP donde las restricciones pueden refinarse), lo que requiere un enfoque iterativo e incremental.
-- Los **sprints de 2 semanas** permiten al equipo entregar valor incremental y recibir retroalimentación del docente antes de avanzar, reduciendo el riesgo de retrabajo al final del proyecto.
-- Con 3 integrantes, los roles de Scrum se adaptan: el Scrum Master también es desarrollador, y el Product Owner es el docente del curso.
-- El uso de **GitHub Projects** como tablero Scrum digitaliza la gestión de tareas e integra el control de versiones con la gestión del proyecto en una sola plataforma.
-
----
-
-## 4. Selección del flujo de control de versiones
-
-### 4.1 Alternativas evaluadas
-
-| Criterio | Trunk-Based Development | Git Flow | Feature Branch Workflow |
-|---|---|---|---|
-| Simplicidad | ✅ Alta — pocas ramas activas | ❌ Baja — múltiples ramas (main, develop, feature, release, hotfix) | ✅ Media |
-| Adecuación a CI/CD | ✅ Excelente | ⚠️ Complejo | ✅ Buena |
-| Para equipos pequeños | ✅ Ideal | ❌ Overhead innecesario para 3 personas | ✅ Adecuado |
-| Velocidad de integración | ✅ Alta — integraciones frecuentes a main | ⚠️ Media — dependiente del ciclo de release | ✅ Media |
-
-### 4.2 Decisión y justificación
-
-**Flujo seleccionado: Trunk-Based Development**
-
-Trunk-Based Development fue elegido por el equipo porque:
-
-- Con 3 integrantes trabajando en funcionalidades relacionadas, mantener pocas ramas activas reduce la complejidad de gestión y los conflictos de merge.
-- La integración frecuente a `main` (con ramas de feature de corta duración, máximo 2 días) permite detectar conflictos de código tempranamente.
-- Se alinea con las prácticas de entrega continua (CI/CD) que el equipo puede implementar más adelante.
-- Es más fácil de aprender y mantener consistentemente para un equipo con nivel básico en Git.
-
----
-
-## 5. Selección del enfoque para el algoritmo CSP
-
-### 5.1 Alternativas evaluadas
-
-| Alternativa | Descripción | Adecuación al PMV |
+| Sprint | Duración | Objetivo |
 |---|---|---|
-| Backtracking simple | Búsqueda exhaustiva con retroceso al encontrar conflicto | ✅ Implementable por el equipo, suficiente para datos del PMV |
-| Backtracking + heurísticas (MRV, LCV) | Mejora eficiencia del backtracking con ordenamiento inteligente | ✅ Extensión natural si el tiempo lo permite |
-| Algoritmos genéticos | Optimización bioinspirada para problemas grandes | ❌ Alta complejidad de implementación, fuera del alcance del PMV |
-| Programación con restricciones (CP-SAT, OR-Tools) | Uso de solucionadores especializados | ❌ Dependencia externa, dificulta la comprensión del algoritmo |
-
-### 5.2 Decisión y justificación
-
-**Algoritmo seleccionado: Backtracking con heurística MRV (Minimum Remaining Values)**
-
-- El **backtracking simple** es la base implementable por el equipo con nivel básico, suficiente para generar horarios válidos en el contexto del PMV (datos acotados, restricciones finitas).
-- La heurística **MRV** (asignar primero la variable con menor dominio disponible) reduce significativamente el espacio de búsqueda sin incrementar la complejidad de implementación de forma sustancial.
-- Esta combinación permite al equipo demostrar comprensión del modelo CSP (variables, dominios, restricciones) exigido en la consigna, sin recurrir a librerías externas que oculten la lógica del algoritmo.
+| Sprint 0 | 2 semanas | Inicio del proyecto, documentación base, repositorio |
+| Sprint 1 | 2 semanas | Registro de entidades (usuarios, cursos, aulas) |
+| Sprint 2 | 2 semanas | Validación de matrícula y prerrequisitos |
+| Sprint 3 | 3 semanas | Motor de generación de horarios (CSP) |
+| Sprint 4 | 2 semanas | Visualización y ajustes finales |
+| Sprint 5 | 1 semana | Pruebas, documentación final y cierre |
 
 ---
 
-## 6. Resumen de decisiones
+## 4. Selección del Stack Tecnológico
 
-| Dimensión | Decisión | Justificación principal |
+### 4.1. Alternativas evaluadas
+
+| Criterio | MEAN Stack | Django + React | **MERN Stack (Seleccionado)** |
+|---|---|---|---|
+| Lenguaje unificado | Sí (JS) | No (Python + JS) | **Sí (JS/TS)** |
+| Flexibilidad de esquema | Media | Baja | **Alta (MongoDB)** |
+| Ecosistema y comunidad | Alta | Alta | **Alta** |
+| Curva de aprendizaje del equipo | Media | Alta | **Baja** |
+| Compatibilidad con SPA + API REST | Sí | Sí | **Sí** |
+| Alineación con la consigna | Sí | Parcial | **Sí (explícito en consigna)** |
+
+### 4.2. Stack seleccionado: **MERN**
+
+El stack MERN está **explícitamente requerido en la consigna del repositorio** (sección 2) y es técnicamente adecuado por las siguientes razones:
+
+| Tecnología | Rol | Justificación |
 |---|---|---|
-| Stack tecnológico | PERN | Uniformidad de lenguaje JS; integridad relacional nativa; JOINs para verificar restricciones CSP; consistencia ACID |
-| Metodología de gestión | Scrum adaptado | Requerido por consigna; adecuado para requerimientos ambiguos e iterativos |
-| Flujo Git | Trunk-Based Development | Simplicidad para equipo pequeño; integración frecuente; menor overhead |
-| Algoritmo CSP | Backtracking + MRV | Implementable por el equipo; suficiente para el PMV; demuestra comprensión del CSP |
+| **MongoDB** | Base de datos NoSQL | Flexibilidad de esquema para estructuras de horarios variables; escalabilidad horizontal |
+| **Express.js** | Framework de backend | Ligero, robusto para construir APIs REST; amplio ecosistema |
+| **React.js** | Frontend (SPA) | Permite construir interfaces reactivas; ideal para visualización dinámica de horarios |
+| **Node.js** | Entorno de ejecución | JavaScript en el servidor; eficiente para operaciones I/O asíncronas |
+
+### 4.3. Arquitectura seleccionada: **SPA + API REST**
+
+La arquitectura SPA (Single Page Application) en el frontend desacoplada de una API REST en el backend garantiza:
+
+- **Separación de responsabilidades** (frontend/backend independientes).
+- **Escalabilidad:** Cada capa puede escalar de forma independiente.
+- **Mantenibilidad:** Cambios en la UI no afectan la lógica de negocio.
+- **Compatibilidad con estándares:** W3C, ISO/IEC 25010, OWASP Top 10.
 
 ---
 
-*Documento elaborado en el marco del Sprint 0 – Inicio del Proyecto.*  
-*Las decisiones aquí documentadas son la línea base técnica del proyecto y requieren acuerdo del equipo para modificarse.*
+## 5. Estándares Aplicados
+
+| Estándar | Aplicación |
+|---|---|
+| **W3C** | Accesibilidad y semántica del frontend |
+| **ISO/IEC 25010** | Atributos de calidad: rendimiento, seguridad, mantenibilidad, usabilidad |
+| **OWASP Top 10** | Seguridad de la API REST (autenticación, validación de entradas, protección XSS/SQL) |
+| **WCAG 2.1** | Accesibilidad web (contraste, navegación por teclado) |
+| **Green Software** | Eficiencia computacional en el motor de generación de horarios |
+| **Versionado Semántico** | Control de versiones: MAJOR.MINOR.PATCH (v1.0.0 para el PMV) |
+
+---
+
+## 6. Justificación de Decisiones Clave
+
+| Decisión | Alternativa descartada | Razón de la elección |
+|---|---|---|
+| MongoDB sobre PostgreSQL | PostgreSQL (relacional) | La variabilidad de los esquemas de horarios y la naturaleza dinámica del currículo flexible se adaptan mejor a un esquema NoSQL |
+| React sobre Angular | Angular | Menor curva de aprendizaje para el equipo; mayor flexibilidad para prototipar la UI de horarios |
+| Git Flow sobre Trunk-Based | Trunk-Based | Git Flow permite gestionar mejor las ramas de features, releases y hotfixes en un equipo académico con entregas por Sprint |
+| Scrum sobre Kanban | Kanban | La estructura de Sprints con entregables definidos está alineada con la evaluación del curso |
+
+---
+
+## 7. Conclusión
+
+El enfoque seleccionado — **Scrum como metodología + MERN Stack como tecnología + SPA + API REST como arquitectura** — es coherente con:
+
+- Los lineamientos explícitos de la consigna del PFA.
+- Las restricciones del equipo (académicas, técnicas y temporales).
+- La naturaleza compleja del problema (optimización combinatoria con múltiples actores).
+- Los estándares de calidad de software exigidos (ISO/IEC 25010, OWASP, W3C, WCAG).
+
+Esta base sólida permitirá desarrollar un PMV funcional, mantenible y escalable dentro del período académico de 12 semanas.
+
+---
+
+*Documento elaborado por el equipo del PFA — Sprint 0 | Universidad Continental | Abril 2026*
