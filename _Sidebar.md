@@ -40,7 +40,7 @@
 
 #### 🛠️ Stack de Desarrollo
 
-- [![Stack de Desarrollo](Stack_Desarrollo.png)](Stack_Desarrollo.png)
+- [[Stack de Desarrollo]](Stack_Desarrollo.png)
 
 ---
 
