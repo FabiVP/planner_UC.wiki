@@ -19,7 +19,13 @@
 ---
 
 ### 📋 Planificación
-*(Sprint 1)*
+#### 📋 Registro de Riesgo
+
+- [[Definiciones]]
+- [[Categorias_de_Riesgos]]
+- [[Matriz_Prioridades_Proyecto]]
+- [[Registro_de_Oportunidades]]
+- [[Registro_de_Riesgos]]
 
 ---
 
