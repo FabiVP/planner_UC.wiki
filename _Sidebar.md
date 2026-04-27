@@ -34,6 +34,11 @@
 - [[Costos_por_Sprint]]
 - [[Costos_a_lo_largo_del_tiempo]]
 
+#### 📝 Acta de Constitución del Proyecto
+
+- [[Acta_de_Constitución_del_Proyecto]]
+
+
 ---
 
 ### ⚙️ Ejecución
