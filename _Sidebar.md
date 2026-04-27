@@ -38,6 +38,9 @@
 
 - [[Acta_de_Constitución_del_Proyecto]]
 
+#### 🛠️ Stack de Desarrollo
+
+- [[Stack_Desarrollo]]
 
 ---
 
